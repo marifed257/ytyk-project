@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200">
+    <title>Ытык — Рецепты Якутии</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-capsule">
+            <div class="logo" onclick="showHome()">
+                <img src="./images/logo.png" alt="Логотип Ытык">
+                <span>Ытык</span>
+            </div>
+            <nav class="main-nav">
+                <a href="#" onclick="showContacts(); return false;">Контакты</a>
+                <a href="#" onclick="showAbout(); return false;">О нас</a>
+                <a href="#" onclick="showCategoriesPage(); return false;">Категории рецептов</a>
+            </nav>
+            <button class="search-btn" aria-label="Поиск" onclick="openSearch()">🔍</button>
+        </div>
+        <button class="profile-btn" onclick="showProfile()" aria-label="Профиль">👤</button>
+    </header>
+
+    <main>
+        <div id="app"></div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-top">
+            <div class="footer-logo">Ытык</div>
+            <div class="footer-links">
+                <p>Домашняя кухня Якутии. Сохраняем традиции, готовим вместе, делимся теплом.</p>
+                <div class="footer-bottom">
+                    <span>© 2026 Саха. Кулинарный журнал о домашней кухне.</span>
+                    <div class="footer-links-list">
+                        <a href="#">Политика конфиденциальности</a>
+                        <a href="#">Поддержка клиентов</a>
+                        <span class="telegram-icon">✈️</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модалка поиска -->
+    <div class="search-panel" id="searchPanel">
+        <div class="search-box">
+            <div class="search-input-wrap">
+                <span>🔍</span>
+                <input type="text" id="searchInput" placeholder="Блюдо или категория..." autocomplete="off">
+                <button class="search-close" onclick="closeSearch()">✕</button>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- Модалка подписки -->
+    <div class="subscribe-modal" id="subscribeModal">
+        <div class="subscribe-modal-card">
+            <button class="subscribe-modal-close" onclick="closeSubscribe()">✕</button>
+            <h2>Будьте ближе<br>к традициям!</h2>
+            <p>Оставьте email — и мы пришлём лучшие рецепты якутской кухни.</p>
+            <form onsubmit="submitSubscribe(event)">
+                <input type="email" id="subscribeEmail" placeholder="Ваш email" required>
+                <button type="submit">Подписаться ↗</button>
+            </form>
+            <p class="subscribe-modal-note">Зарегистрируясь, вы соглашаетесь с политикой конфиденциальности. Отписаться можно в любом письме.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
